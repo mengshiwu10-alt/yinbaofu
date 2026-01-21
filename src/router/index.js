@@ -39,6 +39,12 @@ const routes = [
     meta: { title: "去入驻" }
   },
   {
+    path: "/store-entry/success",
+    name: "StoreEntrySubmitSuccess",
+    component: () => import("../views/StoreEntrySubmitSuccess.vue"),
+    meta: { title: "提交成功" }
+  },
+  {
     path: "/store-entry/batch",
     name: "StoreEntryBatch",
     component: () => import("../views/StoreEntryBatch.vue"),

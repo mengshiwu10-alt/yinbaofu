@@ -107,6 +107,7 @@
                 :before-read="onLogoBeforeRead"
                 accept="image/jpeg,image/png"
                 image-fit="cover"
+                upload-icon="photo-o"
               />
             </template>
           </van-field>
@@ -136,6 +137,7 @@
                   :before-read="onTrademarkCertBeforeRead"
                   :after-read="onTrademarkCertAfterRead"
                   accept="image/jpeg,image/png"
+                  upload-icon="photo-o"
                 />
               </template>
             </van-field>
@@ -219,26 +221,18 @@
         <div class="footer">
           <van-button block type="primary" native-type="submit">提交申请</van-button>
           <div class="temp-entry">
-            <van-button block type="default" plain @click="goStoreEntry">
+            <van-button
+              block
+              type="default"
+              plain
+              class="action-button store-entry-button"
+              @click="goStoreEntry"
+            >
               门店入驻
             </van-button>
           </div>
         </div>
       </van-form>
-      <div class="debug-actions">
-        <div class="debug-entry">
-          <van-button size="small" plain @click="debugAuthorized">Entry 1</van-button>
-          <div class="debug-label">授权扫码页</div>
-        </div>
-        <div class="debug-entry">
-          <van-button size="small" plain @click="debugPending">Entry 2</van-button>
-          <div class="debug-label">提交成功待审核</div>
-        </div>
-        <div class="debug-entry">
-          <van-button size="small" plain @click="debugRejected">Entry 3</van-button>
-          <div class="debug-label">审核驳回</div>
-        </div>
-      </div>
     </div>
 
     <van-popup v-model="showIdTypePicker" position="bottom" round>
@@ -273,10 +267,6 @@
       />
     </van-popup>
 
-    <van-tabbar route fixed safe-area-inset-bottom>
-      <van-tabbar-item replace to="/home">入驻</van-tabbar-item>
-      <van-tabbar-item replace to="/profile">我的</van-tabbar-item>
-    </van-tabbar>
   </div>
 </template>
 
@@ -532,21 +522,6 @@ export default {
         this.proceedSubmit();
       }
     },
-    debugAuthorized() {
-      this.$router.push({
-        name: "SubmitSuccess",
-        query: { stage: "authorized", demo: "1" }
-      });
-    },
-    debugPending() {
-      this.$router.push({ name: "SubmitSuccess", query: { stage: "review", demo: "1" } });
-    },
-    debugRejected() {
-      this.$router.push({
-        name: "SubmitSuccess",
-        query: { stage: "rejected", demo: "1" }
-      });
-    },
     goStoreEntry() {
       this.$router.push({ name: "StoreEntry" });
     }
@@ -635,6 +610,7 @@ export default {
   color: #323233;
 }
 .tips {
+  margin-top: var(--yb-tip-gap);
   padding: 0 var(--yb-cell-padding-x) 12px;
   font-size: 12px;
   line-height: 18px;
@@ -650,24 +626,10 @@ export default {
 .temp-entry {
   margin-top: 12px;
 }
-.debug-actions {
-  margin-top: 8px;
-  display: flex;
-  justify-content: space-between;
-}
-.debug-entry {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-.debug-entry .debug-label {
-  font-size: 11px;
-  color: #999;
-}
-.debug-actions .van-button {
-  flex: 1;
-  border: 1px dashed #dcdfe6;
+.action-button.store-entry-button {
+  color: #212121 !important;
+  background: #fff !important;
+  border: 1px solid #dcdfe6 !important;
+  font-weight: 400 !important;
 }
 </style>

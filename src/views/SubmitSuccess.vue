@@ -39,7 +39,7 @@
 
       <div v-if="statusStage === 'review'" class="card">
         <div class="card-title">申请信息</div>
-        <van-cell-group>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="主体名称" :value="data.subjectName || '-'" />
           <van-cell title="统一社会信用代码" :value="data.uscc || '-'" />
           <van-cell title="品牌名称" :value="data.brandName || '-'" />
@@ -125,7 +125,7 @@
             <span>（仅示意）</span>
           </div>
         </div>
-        <van-cell-group>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="主体名称" :value="data.subjectName || '-'" />
           <van-cell title="统一社会信用代码" :value="data.uscc || '-'" />
           <van-cell title="品牌名称" :value="data.brandName || '-'" />
@@ -211,7 +211,7 @@
 
       <div v-else-if="statusStage === 'rejected'" class="status-panels">
         <div class="authorize-card">
-          <van-cell-group>
+          <van-cell-group class="yb-kv-cell">
             <van-cell title="主体名称" :value="data.subjectName || '-'" />
             <van-cell title="统一社会信用代码" :value="data.uscc || '-'" />
             <van-cell title="品牌名称" :value="data.brandName || '-'" />

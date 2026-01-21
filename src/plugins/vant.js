@@ -5,6 +5,8 @@ import {
   CheckboxGroup,
   Cell,
   CellGroup,
+  Tab,
+  Tabs,
   Field,
   Form,
   Icon,
@@ -29,6 +31,8 @@ Vue.use(Checkbox);
 Vue.use(CheckboxGroup);
 Vue.use(Cell);
 Vue.use(CellGroup);
+Vue.use(Tab);
+Vue.use(Tabs);
 Vue.use(Field);
 Vue.use(Form);
 Vue.use(Icon);

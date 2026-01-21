@@ -14,7 +14,6 @@
 
     <van-tabbar route fixed safe-area-inset-bottom>
       <van-tabbar-item replace to="/home">首页</van-tabbar-item>
-      <van-tabbar-item replace to="/profile">我的</van-tabbar-item>
     </van-tabbar>
   </div>
 </template>

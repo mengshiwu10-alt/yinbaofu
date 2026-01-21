@@ -16,7 +16,7 @@
             {{ stageText }}
           </van-tag>
         </div>
-        <van-cell-group>
+        <van-cell-group class="yb-kv-cell">
           <van-cell
             title="申请单编号"
             :value="data.applicationNo || '-'"
@@ -35,7 +35,7 @@
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
-                  viewBox="0 0 24 24"
+                  viewBox="0 0 32 32"
                   fill="none"
                 >
                   <path
@@ -71,12 +71,31 @@
               </span>
             </template>
           </van-cell>
+          <van-cell title="银豹账号" :value="data.yinbaoAccount || '-'" />
+          <van-cell title="门店名称">
+            <template #default>
+              <div class="store-value">
+                <span class="store-value-name">{{ data.storeName || "-" }}</span>
+                <van-tag
+                  v-if="data.isHeadquarters"
+                  plain
+                  color="#DCDFE6"
+                  text-color="#212121"
+                  class="store-hq-tag"
+                >
+                  总部
+                </van-tag>
+              </div>
+            </template>
+          </van-cell>
         </van-cell-group>
       </div>
 
       <div class="card">
-        <div class="card-title">管理员信息</div>
-        <van-cell-group>
+        <div class="card-head">
+          <div class="card-title">管理员信息</div>
+        </div>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="超级管理员姓名" :value="data.adminName || '-'" />
           <van-cell title="证件类型" :value="data.idType || '-'" />
           <van-cell title="管理员证件号" :value="data.idNo || '-'" />
@@ -84,8 +103,10 @@
       </div>
 
       <div class="card">
-        <div class="card-title">品牌基础信息</div>
-        <van-cell-group>
+        <div class="card-head">
+          <div class="card-title">品牌基础信息</div>
+        </div>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="主体类型" :value="subjectTypeText" />
           <van-cell title="主体名称" :value="data.subjectName || '-'" />
           <van-cell title="统一社会信用代码" :value="data.uscc || '-'" />
@@ -107,8 +128,10 @@
       </div>
 
       <div class="card">
-        <div class="card-title">商标认证信息</div>
-        <van-cell-group>
+        <div class="card-head">
+          <div class="card-title">商标认证信息</div>
+        </div>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="商标信息" :value="trademarkText" />
 
           <template v-if="data.trademark === 'has'">
@@ -136,20 +159,40 @@
       </div>
 
       <div class="card">
-        <div class="card-title">交易场景类型</div>
-        <van-cell-group>
+        <div class="card-head">
+          <div class="card-title">交易场景类型</div>
+        </div>
+        <van-cell-group class="yb-kv-cell">
           <van-cell title="请选择" :value="scenesText" />
         </van-cell-group>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <van-button
+          type="default"
+          class="action-button action-button--secondary"
+          @click="onWithdraw"
+        >
+          撤销
+        </van-button>
+        <van-button type="primary" class="action-button action-button--primary" @click="onEdit">
+          编辑
+        </van-button>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { Toast } from "vant";
+import { Dialog, Toast } from "vant";
 
 const STORAGE_KEY = "yinbaofu_last_brand_apply";
 const DEMO_APPLY_DATA = {
+  yinbaoAccount: "YERWREWR",
+  storeName: "门店名称厦门思明区位置",
+  isHeadquarters: true,
   adminName: "张三",
   idType: "身份证",
   idNo: "310101199001011234",
@@ -178,6 +221,9 @@ export default {
     return {
       isDemo: false,
       data: {
+        yinbaoAccount: "",
+        storeName: "",
+        isHeadquarters: false,
         adminName: "",
         idType: "",
         idNo: "",
@@ -271,6 +317,29 @@ export default {
     onBack() {
       if (this.$router) this.$router.back();
     },
+    async onWithdraw() {
+      try {
+        await Dialog.confirm({
+          title: "确认撤销申请？",
+          message: "撤销后需重新提交申请",
+          confirmButtonText: "确认撤销",
+          cancelButtonText: "取消"
+        });
+      } catch (e) {
+        return;
+      }
+
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // ignore
+      }
+      Toast.success("已撤销（示例）");
+      if (this.$router) this.$router.replace({ name: "Home" });
+    },
+    onEdit() {
+      if (this.$router) this.$router.replace({ name: "Home" });
+    },
     async copyNo() {
       const text = this.data.applicationNo;
       if (!text) return;
@@ -308,6 +377,8 @@ export default {
 .page {
   min-height: 100%;
   background: #f2f3f5;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
+  box-sizing: border-box;
 }
 .nav {
   height: calc(env(safe-area-inset-top) + 44px);
@@ -360,6 +431,24 @@ export default {
   font-weight: 600;
   color: #212121;
 }
+.store-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+  width: auto;
+}
+.store-value-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.store-hq-tag {
+  border: 1px solid #dcdfe6 !important;
+  background: #fff !important;
+  flex: 0 0 auto;
+}
 .tag {
   border: none;
   flex: 0 0 auto;
@@ -399,5 +488,48 @@ export default {
   color: rgba(33, 33, 33, 0.65);
   font-size: 13px;
   line-height: 16px;
+}
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 1px solid #ebedf0;
+}
+.bottom-inner {
+  width: 375px;
+  max-width: calc(100% - (var(--yb-page-padding) * 2));
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.action-button {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--yb-card-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.action-button.action-button--primary {
+  color: #fff !important;
+  background: var(--yb-color-primary) !important;
+  border-color: var(--yb-color-primary) !important;
+}
+.action-button.action-button--secondary {
+  color: #212121 !important;
+  background: #fff !important;
+  border: 1px solid #dcdfe6 !important;
 }
 </style>
